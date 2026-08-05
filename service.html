@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services & Protection Plans | VoltLux Appliances</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'cream': '#ECFEFF',
+                        'caramel': '#0F2042',
+                        'sage': '#06B6D4',
+                        'beige': '#F8FAFC',
+                        'charcoal': '#0F172A',
+                    },
+                    fontFamily: {
+                        'playfair': ['Sora', 'sans-serif'],
+                        'inter': ['"Plus Jakarta Sans"', 'sans-serif'],
+                        'parisienne': ['"Space Grotesk"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <style>
+        body.theme-dark {
+            background-color: #090d16;
+            color: #e2e8f0;
+        }
+        body.theme-dark .bg-beige {
+            background-color: #0d131f !important;
+        }
+        body.theme-dark .bg-white {
+            background-color: #131b2e !important;
+        }
+        body.theme-dark .text-charcoal {
+            color: #f8fafc !important;
+        }
+        body.theme-dark .text-gray-600,
+        body.theme-dark .text-gray-500 {
+            color: #94a3b8 !important;
+        }
+        body.theme-dark #navbar {
+            background: rgba(9, 13, 22, 0.9);
+            backdrop-filter: blur(6px);
+        }
+        body.theme-dark #navbar .nav-link,
+        body.theme-dark #navbar .text-charcoal {
+            color: #e2e8f0 !important;
+        }
+        body.theme-dark .text-caramel {
+            color: #06B6D4 !important;
+        }
+        
+        /* Marquee Animation */
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            display: flex;
+            width: max-content;
+            animation: marquee 25s linear infinite;
+        }
+        .marquee-container:hover .animate-marquee {
+            animation-play-state: paused;
+        }
+    </style>
+</head>
+<body class="bg-beige font-inter">
+
+    <!-- Sticky Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-500 py-6 px-10 bg-white/85 backdrop-blur-md shadow-sm">
+        <div class="max-w-7xl mx-auto flex justify-between items-center relative">
+            <a href="index.html" class="text-3xl font-playfair font-bold text-caramel flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" class="w-8 h-8 inline-block align-middle">
+                    <path d="M 20 5 L 35 18 L 35 35 L 5 35 L 5 18 Z" fill="none" stroke="#06B6D4" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M 22 10 L 13 22 L 20 22 L 18 30 L 27 18 L 20 18 Z" fill="#F97316"/>
+                </svg>
+                <span>VoltLux</span>
+            </a>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden xl:flex items-center gap-6 font-medium text-charcoal absolute left-1/2 -translate-x-1/2">
+                <a href="index.html" class="nav-link">Home 1</a>
+                <a href="home-2.html" class="nav-link">Home 2</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="gallery.html" class="nav-link">Gallery</a>
+                <a href="service.html" class="nav-link text-caramel">Services</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+
+            <div class="hidden xl:flex items-center gap-3">
+                <button type="button" id="rtl-toggle" onclick="toggleRTL()" class="inline-flex items-center justify-center rounded-full border border-caramel bg-white/90 px-4 py-2 text-sm font-semibold text-caramel shadow-sm transition-all hover:bg-caramel hover:text-white">RTL</button>
+                <button type="button" id="theme-toggle" onclick="toggleTheme()" class="inline-flex items-center justify-center rounded-full border border-caramel bg-white/90 px-4 py-2 text-sm font-semibold text-caramel shadow-sm transition-all hover:bg-caramel hover:text-white">Theme</button>
+                <a href="login.html" class="inline-flex items-center justify-center rounded-full bg-caramel px-5 py-2 text-sm font-semibold text-white shadow-md transition-all hover:bg-caramel/90">Login</a>
+            </div>
+            
+            <!-- Mobile Toggle -->
+            <button class="xl:hidden text-2xl text-charcoal" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- 1. Hero Section -->
+    <section class="pt-40 pb-24 px-6 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+            <div data-aos="fade-right">
+                <span class="font-accent text-caramel text-3xl mb-4 block">Services</span>
+                
+                <h1 class="text-5xl md:text-7xl font-bold mb-8 leading-tight font-playfair text-charcoal">
+                    Certified Sales <br>& Repair Care.
+                </h1>
+                <p class="text-lg text-gray-600 mb-10 leading-relaxed">
+                    Experience peace of mind with VoltLux’s premium maintenance plans, certified diagnostics, and direct doorstep support for all major household brands.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="contact.html" class="inline-flex items-center justify-center rounded-full bg-sage px-8 py-4 text-lg font-bold text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-sage/90">Book Repair</a>
+                    <a href="contact.html" class="inline-flex items-center justify-center rounded-full border-2 border-caramel text-caramel bg-transparent px-8 py-4 text-lg font-bold transition-all duration-300 hover:-translate-y-1 hover:bg-caramel hover:text-white">Contact Us</a>
+                </div>
+            </div>
+            <div class="relative" data-aos="fade-left">
+                <div class="relative z-10 rounded-[50px] overflow-hidden shadow-2xl">
+                    <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&q=80&w=800" alt="Services Hero" class="w-full">
+                </div>
+                <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-caramel/10 rounded-full blur-3xl"></div>
+                <div class="absolute -top-10 -right-10 w-60 h-60 bg-sage/10 rounded-full blur-3xl"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Appliance Repair & Installation Services -->
+    <section class="py-28 px-6 bg-white relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20" data-aos="fade-up">
+                <span class="text-sage font-bold tracking-widest uppercase mb-4 block">Premium Solutions</span>
+                <h2 class="text-4xl md:text-5xl font-bold text-charcoal mb-4">Our Service Categories</h2>
+                <div class="w-24 h-1 bg-sage mx-auto mb-6"></div>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">From precision smart setup to certified factory repairs, we ensure your comfort is never compromised.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Card 1 -->
+                <div class="group bg-beige rounded-3xl p-8 border border-gray-100 hover:border-sage shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-2 flex flex-col" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-sage text-2xl mb-8 group-hover:scale-110 transition-transform duration-300 shadow-sm">
+                        <i class="fas fa-snowflake"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-charcoal mb-4">Refrigerator Repair</h3>
+                    <p class="text-gray-600 mb-6 flex-grow">Full diagnostic and cooling recovery repairs for single-door, double-door, and smart refrigerator units.</p>
+                    <div class="flex items-center justify-between mt-auto pt-6 border-t border-gray-100">
+                        <span class="text-sm font-bold text-sage">Starts from $79</span>
+                        <a href="contact.html" class="inline-flex items-center gap-2 text-caramel font-bold hover:gap-3 transition-all">Book Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="group bg-beige rounded-3xl p-8 border border-gray-100 hover:border-sage shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-2 flex flex-col" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-sage text-2xl mb-8 group-hover:scale-110 transition-transform duration-300 shadow-sm">
+                        <i class="fas fa-soap"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-charcoal mb-4">Washing Machine Repair</h3>
+                    <p class="text-gray-600 mb-6 flex-grow">Comprehensive diagnostic fixes for drum issues, motor recalibrations, and drainage errors.</p>
+                    <div class="flex items-center justify-between mt-auto pt-6 border-t border-gray-100">
+                        <span class="text-sm font-bold text-sage">Starts from $69</span>
+                        <a href="contact.html" class="inline-flex items-center gap-2 text-caramel font-bold hover:gap-3 transition-all">Book Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="group bg-beige rounded-3xl p-8 border border-gray-100 hover:border-sage shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-2 flex flex-col" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-sage text-2xl mb-8 group-hover:scale-110 transition-transform duration-300 shadow-sm">
+                        <i class="fas fa-fan"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-charcoal mb-4">Air Conditioner Service</h3>
+                    <p class="text-gray-600 mb-6 flex-grow">Filter cleans, refrigerant top-ups, and fan motor replacements for optimal seasonal temperature control.</p>
+                    <div class="flex items-center justify-between mt-auto pt-6 border-t border-gray-100">
+                        <span class="text-sm font-bold text-sage">Starts from $89</span>
+                        <a href="contact.html" class="inline-flex items-center gap-2 text-caramel font-bold hover:gap-3 transition-all">Book Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="group bg-beige rounded-3xl p-8 border border-gray-100 hover:border-sage shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-2 flex flex-col" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-sage text-2xl mb-8 group-hover:scale-110 transition-transform duration-300 shadow-sm">
+                        <i class="fas fa-fire-burner"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-charcoal mb-4">Microwave Repair</h3>
+                    <p class="text-gray-600 mb-6 flex-grow">Magnetron fixes, wiring testing, and internal sensor replacements to restore precision heating.</p>
+                    <div class="flex items-center justify-between mt-auto pt-6 border-t border-gray-100">
+                        <span class="text-sm font-bold text-sage">Starts from $49</span>
+                        <a href="contact.html" class="inline-flex items-center gap-2 text-caramel font-bold hover:gap-3 transition-all">Book Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="group bg-beige rounded-3xl p-8 border border-gray-100 hover:border-sage shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-2 flex flex-col" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-sage text-2xl mb-8 group-hover:scale-110 transition-transform duration-300 shadow-sm">
+                        <i class="fas fa-filter"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-charcoal mb-4">Water Purifier Setup</h3>
+                    <p class="text-gray-600 mb-6 flex-grow">Precision reverse osmosis filter replacements, pressure checks, and complete quality validation audits.</p>
+                    <div class="flex items-center justify-between mt-auto pt-6 border-t border-gray-100">
+                        <span class="text-sm font-bold text-sage">Starts from $59</span>
+                        <a href="contact.html" class="inline-flex items-center gap-2 text-caramel font-bold hover:gap-3 transition-all">Book Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="group bg-beige rounded-3xl p-8 border border-gray-100 hover:border-sage shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-2 flex flex-col" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-sage text-2xl mb-8 group-hover:scale-110 transition-transform duration-300 shadow-sm">
+                        <i class="fas fa-sink"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-charcoal mb-4">Dishwasher Repair</h3>
+                    <p class="text-gray-600 mb-6 flex-grow">Cleaning cycles restoration, pressure valve updates, and heating coil replacements for premium shine.</p>
+                    <div class="flex items-center justify-between mt-auto pt-6 border-t border-gray-100">
+                        <span class="text-sm font-bold text-sage">Starts from $79</span>
+                        <a href="contact.html" class="inline-flex items-center gap-2 text-caramel font-bold hover:gap-3 transition-all">Book Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Card 7 -->
+                <div class="group bg-beige rounded-3xl p-8 border border-gray-100 hover:border-sage shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-2 flex flex-col" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-sage text-2xl mb-8 group-hover:scale-110 transition-transform duration-300 shadow-sm">
+                        <i class="fas fa-house-laptop"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-charcoal mb-4">Smart Appliance Setup</h3>
+                    <p class="text-gray-600 mb-6 flex-grow">Certified network configurations, home control syncing, and mobile scheduling configuration.</p>
+                    <div class="flex items-center justify-between mt-auto pt-6 border-t border-gray-100">
+                        <span class="text-sm font-bold text-sage">Starts from $39</span>
+                        <a href="contact.html" class="inline-flex items-center gap-2 text-caramel font-bold hover:gap-3 transition-all">Book Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Card 8 -->
+                <div class="group bg-beige rounded-3xl p-8 border border-gray-100 hover:border-sage shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-2 flex flex-col" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-sage text-2xl mb-8 group-hover:scale-110 transition-transform duration-300 shadow-sm">
+                        <i class="fas fa-shield-halved"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-charcoal mb-4">Annual Maintenance</h3>
+                    <p class="text-gray-600 mb-6 flex-grow">All-inclusive plans featuring routine wellness checkups, deep cleanings, and priority service.</p>
+                    <div class="flex items-center justify-between mt-auto pt-6 border-t border-gray-100">
+                        <span class="text-sm font-bold text-sage">Starts from $99/yr</span>
+                        <a href="contact.html" class="inline-flex items-center gap-2 text-caramel font-bold hover:gap-3 transition-all">Book Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. How Our Service Works -->
+    <section class="py-28 px-6 bg-beige relative overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20" data-aos="fade-up">
+                <span class="text-sage font-bold tracking-widest uppercase mb-4 block">Our Process</span>
+                <h2 class="text-4xl md:text-5xl font-bold text-charcoal mb-4">How Our Service Works</h2>
+                <div class="w-24 h-1 bg-sage mx-auto mb-6"></div>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">From registration to final diagnostic checkout, experience a seamless repair process.</p>
+            </div>
+            
+            <div class="relative">
+                <!-- Timeline Line -->
+                <div class="absolute top-1/2 left-0 right-0 h-1 bg-gray-200 -translate-y-1/2 hidden lg:block"></div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8 relative z-10">
+                    <!-- Step 1 -->
+                    <div class="bg-white rounded-3xl p-6 text-center shadow-sm relative group hover:shadow-md transition-shadow" data-aos="fade-up" data-aos-delay="100">
+                        <div class="w-12 h-12 bg-caramel text-white rounded-full flex items-center justify-center text-lg font-bold mx-auto mb-6 border-4 border-white shadow-md group-hover:bg-sage transition-colors">1</div>
+                        <h4 class="font-bold text-lg text-charcoal mb-2">Book Service</h4>
+                        <p class="text-sm text-gray-500">Submit your booking request online or call us directly.</p>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="bg-white rounded-3xl p-6 text-center shadow-sm relative group hover:shadow-md transition-shadow" data-aos="fade-up" data-aos-delay="200">
+                        <div class="w-12 h-12 bg-caramel text-white rounded-full flex items-center justify-center text-lg font-bold mx-auto mb-6 border-4 border-white shadow-md group-hover:bg-sage transition-colors">2</div>
+                        <h4 class="font-bold text-lg text-charcoal mb-2">Tech Assigned</h4>
+                        <p class="text-sm text-gray-500">A certified professional engineer is scheduled for your visit.</p>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="bg-white rounded-3xl p-6 text-center shadow-sm relative group hover:shadow-md transition-shadow" data-aos="fade-up" data-aos-delay="300">
+                        <div class="w-12 h-12 bg-caramel text-white rounded-full flex items-center justify-center text-lg font-bold mx-auto mb-6 border-4 border-white shadow-md group-hover:bg-sage transition-colors">3</div>
+                        <h4 class="font-bold text-lg text-charcoal mb-2">Inspection</h4>
+                        <p class="text-sm text-gray-500">Technician evaluates the unit and provides upfront quotes.</p>
+                    </div>
+                    <!-- Step 4 -->
+                    <div class="bg-white rounded-3xl p-6 text-center shadow-sm relative group hover:shadow-md transition-shadow" data-aos="fade-up" data-aos-delay="400">
+                        <div class="w-12 h-12 bg-caramel text-white rounded-full flex items-center justify-center text-lg font-bold mx-auto mb-6 border-4 border-white shadow-md group-hover:bg-sage transition-colors">4</div>
+                        <h4 class="font-bold text-lg text-charcoal mb-2">Repair</h4>
+                        <p class="text-sm text-gray-500">We resolve the issue on the spot using genuine spare parts.</p>
+                    </div>
+                    <!-- Step 5 -->
+                    <div class="bg-white rounded-3xl p-6 text-center shadow-sm relative group hover:shadow-md transition-shadow" data-aos="fade-up" data-aos-delay="500">
+                        <div class="w-12 h-12 bg-caramel text-white rounded-full flex items-center justify-center text-lg font-bold mx-auto mb-6 border-4 border-white shadow-md group-hover:bg-sage transition-colors">5</div>
+                        <h4 class="font-bold text-lg text-charcoal mb-2">Testing</h4>
+                        <p class="text-sm text-gray-500">Comprehensive diagnostic tests ensure post-fix operations.</p>
+                    </div>
+                    <!-- Step 6 -->
+                    <div class="bg-white rounded-3xl p-6 text-center shadow-sm relative group hover:shadow-md transition-shadow" data-aos="fade-up" data-aos-delay="600">
+                        <div class="w-12 h-12 bg-caramel text-white rounded-full flex items-center justify-center text-lg font-bold mx-auto mb-6 border-4 border-white shadow-md group-hover:bg-sage transition-colors">6</div>
+                        <h4 class="font-bold text-lg text-charcoal mb-2">Warranty</h4>
+                        <p class="text-sm text-gray-500">Enjoy full support and repair protection for 90 days.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Why Choose Our Service Center -->
+    <section class="py-28 px-6 bg-white relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20" data-aos="fade-up">
+                <span class="text-sage font-bold tracking-widest uppercase mb-4 block">Quality Focus</span>
+                <h2 class="text-4xl md:text-5xl font-bold text-charcoal mb-4">Why Choose VoltLux</h2>
+                <div class="w-24 h-1 bg-sage mx-auto mb-6"></div>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Enjoy high-quality technical standards backed by certified manufacturer parameters.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 text-center mb-16">
+                <!-- Card 1 -->
+                <div class="bg-beige border border-gray-100 rounded-[40px] p-10 hover:shadow-lg transition-all" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-sage text-2xl mx-auto mb-8 shadow-sm">
+                        <i class="fas fa-user-gear"></i>
+                    </div>
+                    <h3 class="text-4xl font-bold text-caramel mb-2 stat-counter" data-target="50">0</h3>
+                    <p class="text-gray-500 font-bold mb-4">Certified Technicians</p>
+                    <p class="text-gray-600">All services are handled by certified, background-checked professional engineers.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-beige border border-gray-100 rounded-[40px] p-10 hover:shadow-lg transition-all" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-sage text-2xl mx-auto mb-8 shadow-sm">
+                        <i class="fas fa-gears"></i>
+                    </div>
+                    <h3 class="text-4xl font-bold text-caramel mb-2 font-inter">100%</h3>
+                    <p class="text-gray-500 font-bold mb-4">Genuine Spare Parts</p>
+                    <p class="text-gray-600">We source factory replacement components straight from official brand manufacturers.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-beige border border-gray-100 rounded-[40px] p-10 hover:shadow-lg transition-all" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-sage text-2xl mx-auto mb-8 shadow-sm">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3 class="text-4xl font-bold text-caramel mb-2 stat-counter" data-target="4">0</h3>
+                    <p class="text-gray-500 font-bold mb-4">Hour Avg. Response</p>
+                    <p class="text-gray-600">Certified local technicians are dispatched immediately for same-day recovery support.</p>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 text-center">
+                <!-- Card 4 -->
+                <div class="bg-beige border border-gray-100 rounded-[40px] p-10 hover:shadow-lg transition-all" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-sage text-2xl mx-auto mb-8 shadow-sm">
+                        <i class="fas fa-circle-dollar-to-slot"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold text-caramel mb-3">Transparent Pricing</h4>
+                    <p class="text-gray-600">No hidden travel fees or checkup surcharges. Upfront quotes are finalized before repair.</p>
+                </div>
+                <!-- Card 5 -->
+                <div class="bg-beige border border-gray-100 rounded-[40px] p-10 hover:shadow-lg transition-all" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-sage text-2xl mx-auto mb-8 shadow-sm">
+                        <i class="fas fa-truck-ramp-box"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold text-caramel mb-3">Doorstep Support</h4>
+                    <p class="text-gray-600">We carry out inspections right in your kitchen, living room, or office. Minimal disturbance assured.</p>
+                </div>
+                <!-- Card 6 -->
+                <div class="bg-beige border border-gray-100 rounded-[40px] p-10 hover:shadow-lg transition-all" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-sage text-2xl mx-auto mb-8 shadow-sm">
+                        <i class="fas fa-shield-halved"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold text-caramel mb-3">90-Day Warranty</h4>
+                    <p class="text-gray-600">Every repair, spare component, and configuration adjustment is backed by a 90-day protection policy.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Brands We Service -->
+    <section class="py-24 bg-beige relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 mb-16" data-aos="fade-up">
+            <div class="text-center">
+                <span class="text-sage font-bold tracking-widest uppercase mb-4 block">Official Care</span>
+                <h2 class="text-4xl md:text-5xl font-bold text-charcoal mb-4">Brands We Service</h2>
+                <div class="w-24 h-1 bg-sage mx-auto"></div>
+            </div>
+        </div>
+        
+        <!-- Infinite Marquee Grid -->
+        <div class="marquee-container overflow-hidden w-full relative py-8 bg-white border-y border-gray-100">
+            <div class="animate-marquee flex gap-16 items-center">
+                <span class="text-3xl font-bold text-gray-300 hover:text-caramel transition-colors hover:scale-110 cursor-pointer">LG</span>
+                <span class="text-3xl font-bold text-gray-300 hover:text-caramel transition-colors hover:scale-110 cursor-pointer">SAMSUNG</span>
+                <span class="text-3xl font-bold text-gray-300 hover:text-caramel transition-colors hover:scale-110 cursor-pointer">BOSCH</span>
+                <span class="text-3xl font-bold text-gray-300 hover:text-caramel transition-colors hover:scale-110 cursor-pointer">WHIRLPOOL</span>
+                <span class="text-3xl font-bold text-gray-300 hover:text-caramel transition-colors hover:scale-110 cursor-pointer">PANASONIC</span>
+                <span class="text-3xl font-bold text-gray-300 hover:text-caramel transition-colors hover:scale-110 cursor-pointer">IFB</span>
+                <span class="text-3xl font-bold text-gray-300 hover:text-caramel transition-colors hover:scale-110 cursor-pointer">HAIER</span>
+                <span class="text-3xl font-bold text-gray-300 hover:text-caramel transition-colors hover:scale-110 cursor-pointer">VOLTAS</span>
+                <span class="text-3xl font-bold text-gray-300 hover:text-caramel transition-colors hover:scale-110 cursor-pointer">BLUE STAR</span>
+                <span class="text-3xl font-bold text-gray-300 hover:text-caramel transition-colors hover:scale-110 cursor-pointer">HITACHI</span>
+                <!-- Duplicate for infinite effect -->
+                <span class="text-3xl font-bold text-gray-300 hover:text-caramel transition-colors hover:scale-110 cursor-pointer">LG</span>
+                <span class="text-3xl font-bold text-gray-300 hover:text-caramel transition-colors hover:scale-110 cursor-pointer">SAMSUNG</span>
+                <span class="text-3xl font-bold text-gray-300 hover:text-caramel transition-colors hover:scale-110 cursor-pointer">BOSCH</span>
+                <span class="text-3xl font-bold text-gray-300 hover:text-caramel transition-colors hover:scale-110 cursor-pointer">WHIRLPOOL</span>
+                <span class="text-3xl font-bold text-gray-300 hover:text-caramel transition-colors hover:scale-110 cursor-pointer">PANASONIC</span>
+                <span class="text-3xl font-bold text-gray-300 hover:text-caramel transition-colors hover:scale-110 cursor-pointer">IFB</span>
+                <span class="text-3xl font-bold text-gray-300 hover:text-caramel transition-colors hover:scale-110 cursor-pointer">HAIER</span>
+                <span class="text-3xl font-bold text-gray-300 hover:text-caramel transition-colors hover:scale-110 cursor-pointer">VOLTAS</span>
+                <span class="text-3xl font-bold text-gray-300 hover:text-caramel transition-colors hover:scale-110 cursor-pointer">BLUE STAR</span>
+                <span class="text-3xl font-bold text-gray-300 hover:text-caramel transition-colors hover:scale-110 cursor-pointer">HITACHI</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Annual Maintenance Plans (AMC) -->
+    <section class="py-28 px-6 bg-white relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20" data-aos="fade-up">
+                <span class="text-sage font-bold tracking-widest uppercase mb-4 block">Protection Plans</span>
+                <h2 class="text-4xl md:text-5xl font-bold text-charcoal mb-4">Annual Maintenance Contracts</h2>
+                <div class="w-24 h-1 bg-sage mx-auto mb-6"></div>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Save money with continuous coverage, routine optimization wellness checks, and priority diagnostics.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <!-- Basic Plan -->
+                <div class="bg-beige border border-gray-100 rounded-[40px] p-10 hover:-translate-y-2 transition-all duration-500 shadow-sm hover:shadow-xl flex flex-col" data-aos="fade-up" data-aos-delay="100">
+                    <h3 class="text-2xl font-bold text-charcoal mb-2">Basic Care</h3>
+                    <p class="text-gray-500 mb-6">Essential checkups for single appliance protection.</p>
+                    <div class="text-4xl font-bold text-caramel mb-8">$99 <span class="text-sm font-normal text-gray-500">/ Year</span></div>
+                    <ul class="space-y-4 text-gray-600 mb-10 flex-grow">
+                        <li><i class="fas fa-check text-sage mr-2"></i> 2 Preventive Visits</li>
+                        <li><i class="fas fa-check text-sage mr-2"></i> 10% Discount on Spare Parts</li>
+                        <li><i class="fas fa-check text-sage mr-2"></i> Standard Priority Scheduling</li>
+                        <li class="text-gray-400 line-through"><i class="fas fa-xmark mr-2"></i> Free Re-wiring Calls</li>
+                    </ul>
+                    <a href="contact.html" class="block w-full text-center py-4 bg-white border-2 border-caramel text-caramel rounded-xl font-bold hover:bg-caramel hover:text-white transition-all">Select Plan</a>
+                </div>
+
+                <!-- Standard Plan -->
+                <div class="bg-beige border-2 border-sage rounded-[40px] p-10 hover:-translate-y-2 transition-all duration-500 shadow-md hover:shadow-xl flex flex-col relative" data-aos="fade-up" data-aos-delay="200">
+                    <div class="absolute -top-5 left-1/2 -translate-x-1/2 bg-sage text-white px-6 py-2 rounded-full text-sm font-bold uppercase tracking-widest shadow-md">Most Popular</div>
+                    <h3 class="text-2xl font-bold text-charcoal mb-2 mt-2">Standard Protection</h3>
+                    <p class="text-gray-500 mb-6">Complete security for major household devices.</p>
+                    <div class="text-4xl font-bold text-caramel mb-8">$199 <span class="text-sm font-normal text-gray-500">/ Year</span></div>
+                    <ul class="space-y-4 text-gray-600 mb-10 flex-grow">
+                        <li><i class="fas fa-check text-sage mr-2"></i> 4 Preventive Visits</li>
+                        <li><i class="fas fa-check text-sage mr-2"></i> 25% Discount on Spare Parts</li>
+                        <li><i class="fas fa-check text-sage mr-2"></i> Same-Day Priority Scheduling</li>
+                        <li><i class="fas fa-check text-sage mr-2"></i> Free Labor for All Repairs</li>
+                        <li><i class="fas fa-check text-sage mr-2"></i> 90-Day Repeat Service Warranty</li>
+                    </ul>
+                    <a href="contact.html" class="block w-full text-center py-4 bg-sage text-white rounded-xl font-bold hover:bg-sage/90 transition-all shadow-md">Select Plan</a>
+                </div>
+
+                <!-- Premium Plan -->
+                <div class="bg-beige border border-gray-100 rounded-[40px] p-10 hover:-translate-y-2 transition-all duration-500 shadow-sm hover:shadow-xl flex flex-col" data-aos="fade-up" data-aos-delay="300">
+                    <h3 class="text-2xl font-bold text-charcoal mb-2">Premium Support</h3>
+                    <p class="text-gray-500 mb-6">Ultimate care, priority dispatch, and full maintenance coverage.</p>
+                    <div class="text-4xl font-bold text-caramel mb-8">$299 <span class="text-sm font-normal text-gray-500">/ Year</span></div>
+                    <ul class="space-y-4 text-gray-600 mb-10 flex-grow">
+                        <li><i class="fas fa-check text-sage mr-2"></i> Unlimited Emergency Visits</li>
+                        <li><i class="fas fa-check text-sage mr-2"></i> 50% Discount on Spare Parts</li>
+                        <li><i class="fas fa-check text-sage mr-2"></i> Instant Priority Dispatch</li>
+                        <li><i class="fas fa-check text-sage mr-2"></i> Free Labor & Filter Upgrades</li>
+                        <li><i class="fas fa-check text-sage mr-2"></i> Full Preventive Maintenance Checks</li>
+                    </ul>
+                    <a href="contact.html" class="block w-full text-center py-4 bg-white border-2 border-caramel text-caramel rounded-xl font-bold hover:bg-caramel hover:text-white transition-all">Select Plan</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Emergency Repair CTA -->
+    <section class="py-24 px-6 bg-charcoal text-white relative overflow-hidden">
+        <!-- Glows & Floating shapes -->
+        <div class="absolute inset-0 opacity-20">
+            <div class="absolute -top-24 -left-20 w-72 h-72 rounded-full bg-caramel blur-3xl"></div>
+            <div class="absolute -bottom-24 -right-16 w-72 h-72 rounded-full bg-sage blur-3xl"></div>
+        </div>
+        
+        <div class="max-w-4xl mx-auto text-center relative z-10" data-aos="zoom-in">
+            <span class="bg-sage/10 text-sage border border-sage/20 px-6 py-2 rounded-full text-sm font-bold uppercase tracking-wider mb-6 inline-block">24/7 Hotline Support</span>
+            <h2 class="text-4xl md:text-6xl font-bold mb-6 font-playfair leading-tight">Need an Emergency Appliance Fix?</h2>
+            <p class="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl mx-auto">
+                Is your refrigerator not cooling or your washing machine overflowing? Our standby technicians can be at your doorstep within 4 hours.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="tel:5551238658" class="inline-flex items-center justify-center gap-3 rounded-full bg-sage px-8 py-4 text-lg font-bold text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-sage/90">
+                    <i class="fas fa-phone"></i> Call: (555) 123-VOLT
+                </a>
+                <a href="contact.html" class="inline-flex items-center justify-center rounded-full border-2 border-white/20 bg-transparent px-8 py-4 text-lg font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:text-charcoal hover:border-white">
+                    Book Online
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. FAQ Section -->
+    <section class="py-28 px-6 bg-white relative">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-20" data-aos="fade-up">
+                <span class="text-sage font-bold tracking-widest uppercase mb-4 block">FAQ</span>
+                <h2 class="text-4xl md:text-5xl font-bold text-charcoal mb-4">Frequently Asked Questions</h2>
+                <div class="w-24 h-1 bg-sage mx-auto mb-6"></div>
+                <p class="text-lg text-gray-600">Find quick responses to our most common diagnostic and scheduling parameters.</p>
+            </div>
+            
+            <div class="space-y-4" data-aos="fade-up">
+                <!-- FAQ 1 -->
+                <div class="faq-item border-b border-gray-100 py-6">
+                    <button class="w-full flex justify-between items-center text-left text-xl font-bold text-charcoal focus:outline-none" onclick="toggleFAQ(this)">
+                        <span>How fast can you repair my refrigerator or washing machine?</span>
+                        <i class="fas fa-chevron-down text-sage transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        <p class="text-gray-600 mt-4 leading-relaxed">
+                            Most diagnostic checks and standard repairs are completed on the same day. If specific parts are out of stock, we source them immediately and resolve the issue within 24 to 48 hours.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="faq-item border-b border-gray-100 py-6">
+                    <button class="w-full flex justify-between items-center text-left text-xl font-bold text-charcoal focus:outline-none" onclick="toggleFAQ(this)">
+                        <span>Are the replacement spare parts original?</span>
+                        <i class="fas fa-chevron-down text-sage transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        <p class="text-gray-600 mt-4 leading-relaxed">
+                            Yes, VoltLux strictly sources genuine, original factory spare parts straight from official manufacturer inventories. Every spare part comes with its direct brand warranty protection.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="faq-item border-b border-gray-100 py-6">
+                    <button class="w-full flex justify-between items-center text-left text-xl font-bold text-charcoal focus:outline-none" onclick="toggleFAQ(this)">
+                        <span>What is covered under the 90-Day service warranty?</span>
+                        <i class="fas fa-chevron-down text-sage transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        <p class="text-gray-600 mt-4 leading-relaxed">
+                            If the exact same issue reoccurs or if the installed spare component fails within 90 days of the repair date, we will send our technician to diagnose and repair it completely free of charge.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="faq-item border-b border-gray-100 py-6">
+                    <button class="w-full flex justify-between items-center text-left text-xl font-bold text-charcoal focus:outline-none" onclick="toggleFAQ(this)">
+                        <span>Can I cancel or reschedule my booked repair service?</span>
+                        <i class="fas fa-chevron-down text-sage transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        <p class="text-gray-600 mt-4 leading-relaxed">
+                            Absolutely. You can cancel or reschedule your visit without any penalty up to 2 hours before the technician's scheduled arrival window. Simply update your booking online or call us.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. Final Call-to-Action -->
+    <section class="py-28 px-6 bg-beige relative overflow-hidden">
+        <div class="max-w-4xl mx-auto text-center relative z-10" data-aos="fade-up">
+            <span class="text-sage font-bold tracking-widest uppercase mb-4 block">Get Started</span>
+            <h2 class="text-4xl md:text-5xl font-bold text-charcoal mb-6 leading-tight">Ready to Restore Performance?</h2>
+            <p class="text-lg text-gray-600 mb-10 max-w-2xl mx-auto">
+                Schedule a certified diagnostics visit or secure an Annual Maintenance Contract today to keep your appliances operating at peak energy efficiency.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="contact.html" class="inline-flex items-center justify-center rounded-full bg-caramel px-8 py-4 text-lg font-bold text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-caramel/90">Book Diagnostic Visit</a>
+                <a href="contact.html" class="inline-flex items-center justify-center rounded-full border-2 border-caramel bg-transparent px-8 py-4 text-lg font-bold text-caramel transition-all duration-300 hover:-translate-y-1 hover:bg-caramel hover:text-white">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white py-12 px-6 border-t border-gray-100">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+                <div>
+                    <a href="index.html" class="text-3xl font-playfair font-bold text-caramel flex items-center gap-2 mb-6">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" class="w-8 h-8 inline-block align-middle">
+                            <path d="M 20 5 L 35 18 L 35 35 L 5 35 L 5 18 Z" fill="none" stroke="#06B6D4" stroke-width="2.5" stroke-linejoin="round"/>
+                            <path d="M 22 10 L 13 22 L 20 22 L 18 30 L 27 18 L 20 18 Z" fill="#F97316"/>
+                        </svg>
+                        <span>VoltLux</span>
+                    </a>
+                    <p class="text-gray-600 mb-6">Your premier destination for high-quality home appliances and certified maintenance services. Helping homes run smoothly since 2020.</p>
+                    <div class="flex gap-4">
+                        <a href="#" aria-label="Instagram" class="w-10 h-10 bg-beige rounded-full flex items-center justify-center text-caramel transition-all hover:bg-caramel hover:text-white"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook" class="w-10 h-10 bg-beige rounded-full flex items-center justify-center text-caramel transition-all hover:bg-caramel hover:text-white"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="TikTok" class="w-10 h-10 bg-beige rounded-full flex items-center justify-center text-caramel transition-all hover:bg-caramel hover:text-white"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold mb-6">Quick Links</h4>
+                    <ul class="space-y-4 text-gray-600">
+                        <li><a href="about.html" class="hover:text-caramel transition-colors">About Us</a></li>
+                        <li><a href="gallery.html" class="hover:text-caramel transition-colors">Products & Sales</a></li>
+                        <li><a href="service.html" class="hover:text-caramel transition-colors">Services</a></li>
+                        <li><a href="service.html" class="hover:text-caramel transition-colors">Maintenance Tips</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold mb-6">Visit Us</h4>
+                    <ul class="space-y-4 text-gray-600">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-map-marker-alt mt-1 text-caramel"></i>
+                            <span>123 Tech Parkway, Silicon Suite<br>Cityville, CT 56789</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-phone text-caramel"></i>
+                            <span>(555) 123-VOLT</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-envelope text-caramel"></i>
+                            <span>support@voltluxappliances.com</span>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold mb-6">Stay Connected</h4>
+                    <p class="text-gray-600 mb-4">Get the latest product arrivals, sale alerts, and repair discounts.</p>
+                    <form class="relative">
+                        <input type="email" placeholder="Your email" class="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-caramel transition-colors">
+                        <button type="button" class="absolute right-2 top-2 bg-caramel text-white w-10 h-10 rounded-lg flex items-center justify-center hover:bg-caramel/90 transition-colors">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-gray-200 text-center text-gray-500 text-sm">
+                <p>&copy; 2026 VoltLux Appliances. All rights reserved. Engineered for comfort.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="./assets/js/main.js"></script>
+    <script>
+        AOS.init({ duration: 1200, once: true });
+        
+        // FAQ Accordion Logic
+        function toggleFAQ(button) {
+            const answer = button.nextElementSibling;
+            const icon = button.querySelector('i');
+            
+            // Close other active FAQs
+            document.querySelectorAll('.faq-answer').forEach(el => {
+                if (el !== answer && el.style.maxHeight) {
+                    el.style.maxHeight = null;
+                    el.previousElementSibling.querySelector('i').classList.remove('rotate-180');
+                }
+            });
+            
+            if (answer.style.maxHeight) {
+                answer.style.maxHeight = null;
+                icon.classList.remove('rotate-180');
+            } else {
+                answer.style.maxHeight = answer.scrollHeight + "px";
+                icon.classList.add('rotate-180');
+            }
+        }
+        
+        // Stat Counters Animation
+        const stats = document.querySelectorAll('.stat-counter');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = parseInt(entry.target.getAttribute('data-target'));
+                    let count = 0;
+                    const speed = target / 50;
+                    const updateCount = () => {
+                        count += speed;
+                        if (count < target) {
+                            entry.target.innerText = Math.floor(count);
+                            setTimeout(updateCount, 20);
+                        } else {
+                            entry.target.innerText = target;
+                        }
+                    };
+                    updateCount();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        stats.forEach(stat => observer.observe(stat));
+    </script>
+</body>
+</html>

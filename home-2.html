@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoltLux Appliances | Premium Showroom & Service Center</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'cream': '#ECFEFF',
+                        'caramel': '#0F2042',
+                        'sage': '#06B6D4',
+                        'beige': '#F8FAFC',
+                        'charcoal': '#0F172A',
+                    },
+                    fontFamily: {
+                        'playfair': ['Sora', 'sans-serif'],
+                        'inter': ['"Plus Jakarta Sans"', 'sans-serif'],
+                        'parisienne': ['"Space Grotesk"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        body.theme-dark {
+            background-color: #090d16;
+            color: #e2e8f0;
+        }
+        body.theme-dark .bg-beige {
+            background-color: #0d131f !important;
+        }
+        body.theme-dark .bg-white {
+            background-color: #131b2e !important;
+        }
+        body.theme-dark .text-charcoal {
+            color: #f8fafc !important;
+        }
+        body.theme-dark .text-gray-600,
+        body.theme-dark .text-gray-500 {
+            color: #94a3b8 !important;
+        }
+        body.theme-dark .text-caramel {
+            color: #06B6D4 !important;
+        }
+        body.theme-dark table th {
+            background-color: #0d131f !important;
+        }
+        body.theme-dark .divide-y > * + * {
+            border-color: rgba(255,255,255,0.08) !important;
+        }
+        body.theme-dark tr:hover {
+            background-color: rgba(255,255,255,0.02) !important;
+        }
+    </style>
+</head>
+<body class="bg-beige font-inter overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-500 py-6 px-10 bg-white/85 backdrop-blur-md shadow-sm">
+        <div class="max-w-7xl mx-auto flex justify-between items-center relative">
+            <a href="index.html" class="text-3xl font-playfair font-bold text-caramel flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" class="w-8 h-8 inline-block align-middle">
+                    <path d="M 20 5 L 35 18 L 35 35 L 5 35 L 5 18 Z" fill="none" stroke="#06B6D4" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M 22 10 L 13 22 L 20 22 L 18 30 L 27 18 L 20 18 Z" fill="#F97316"/>
+                </svg>
+                <span>VoltLux</span>
+            </a>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden xl:flex items-center gap-6 font-medium text-charcoal absolute left-1/2 -translate-x-1/2">
+                <a href="index.html" class="nav-link">Home 1</a>
+                <a href="home-2.html" class="nav-link text-caramel">Home 2</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="gallery.html" class="nav-link">Gallery</a>
+                <a href="service.html" class="nav-link">Services</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+
+            <div class="hidden xl:flex items-center gap-3">
+                <button type="button" id="rtl-toggle" onclick="toggleRTL()" class="inline-flex items-center justify-center rounded-full border border-caramel bg-white/90 px-4 py-2 text-sm font-semibold text-caramel shadow-sm transition-all hover:bg-caramel hover:text-white">RTL</button>
+                <button type="button" id="theme-toggle" onclick="toggleTheme()" class="inline-flex items-center justify-center rounded-full border border-caramel bg-white/90 px-4 py-2 text-sm font-semibold text-caramel shadow-sm transition-all hover:bg-caramel hover:text-white">Theme</button>
+                <a href="login.html" class="inline-flex items-center justify-center rounded-full bg-caramel px-5 py-2 text-sm font-semibold text-white shadow-md transition-all hover:bg-caramel/90">Login</a>
+            </div>
+            
+            <!-- Mobile Toggle -->
+            <button class="xl:hidden text-2xl text-charcoal" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <section class="pt-40 pb-24 px-6 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+            <div data-aos="fade-right" class="text-center lg:text-left flex flex-col items-center lg:items-start">
+                <span class="font-accent text-caramel text-3xl mb-4 block">Smart, Reliable, Efficient</span>
+                <h1 class="text-4xl sm:text-5xl md:text-7xl font-playfair font-bold text-charcoal mb-8 leading-tight">The Standard of <br> Modern Living.</h1>
+                <p class="text-lg text-gray-600 mb-8 leading-relaxed max-w-2xl">
+                    Discover a premium collection of energy-efficient home appliances where modern design, smart connectivity, and certified maintenance services come together.
+                </p>
+                <div class="flex items-center gap-6 justify-center lg:justify-start">
+                    <div class="flex flex-col">
+                        <span class="text-4xl font-playfair font-bold text-caramel">15k+</span>
+                        <span class="text-sm uppercase tracking-widest text-gray-500">Appliances Sold</span>
+                    </div>
+                    <div class="w-px h-12 bg-gray-200"></div>
+                    <div class="flex flex-col">
+                        <span class="text-4xl font-playfair font-bold text-sage">20k+</span>
+                        <span class="text-sm uppercase tracking-widest text-gray-500">Services Completed</span>
+                    </div>
+                </div>
+            </div>
+            <div class="relative" data-aos="fade-left">
+                <div class="relative z-10 rounded-[50px] overflow-hidden shadow-2xl">
+                    <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&q=80&w=800" alt="Home 2 Hero" class="w-full">
+                </div>
+                <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-caramel/10 rounded-full blur-3xl"></div>
+                <div class="absolute -top-10 -right-10 w-60 h-60 bg-sage/10 rounded-full blur-3xl"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Meet the Cats (Editorial Style) -->
+    <section class="py-32 px-6 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col lg:flex-row items-center lg:items-end justify-between mb-20 gap-8">
+                <div class="max-w-2xl text-center lg:text-left" data-aos="fade-right">
+                    <h2 class="text-5xl md:text-6xl font-bold text-charcoal mb-6">Our Product Categories</h2>
+                    <p class="text-xl text-gray-600 italic font-playfair">"Every home deserves the best engineering, designed to simplify your everyday life."</p>
+                </div>
+                <a href="gallery.html" class="text-caramel font-bold border-b-2 border-caramel pb-1 hover:text-charcoal hover:border-charcoal transition-all mx-auto lg:mx-0" data-aos="fade-left">Discover All Products</a>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="h-[420px] sm:h-[460px] lg:h-[520px] rounded-[30px] overflow-hidden relative group" data-aos="fade-up">
+                    <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&q=80&w=800" alt="Smart Refrigerator" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700">
+                    <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/80 to-transparent text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                        <h3 class="text-2xl font-bold">Smart Refrigerators</h3>
+                        <p>Advanced Cooling Technology</p>
+                    </div>
+                </div>
+                <div class="h-[420px] sm:h-[460px] lg:h-[520px] rounded-[30px] overflow-hidden relative group" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&q=80&w=800" alt="Front Load Washer" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700">
+                    <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/80 to-transparent text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                        <h3 class="text-2xl font-bold">Front Load Washers</h3>
+                        <p>Vibration Control System</p>
+                    </div>
+                </div>
+                <div class="h-[420px] sm:h-[460px] lg:h-[520px] rounded-[30px] overflow-hidden relative group" data-aos="fade-up" data-aos-delay="200">
+                    <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&q=80&w=800" alt="Convection Oven" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700">
+                    <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/80 to-transparent text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                        <h3 class="text-2xl font-bold">Convection Ovens</h3>
+                        <p>Dual Fan Heating</p>
+                    </div>
+                </div>
+                <div class="h-[420px] sm:h-[460px] lg:h-[520px] rounded-[30px] overflow-hidden relative group" data-aos="fade-up" data-aos-delay="300">
+                    <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&q=80&w=800" alt="Smart Air Conditioner" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700">
+                    <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/80 to-transparent text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                        <h3 class="text-2xl font-bold">Smart AC Units</h3>
+                        <p>Inverter Energy Savings</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand Comparison Section -->
+    <section class="py-24 px-6 bg-beige relative overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-bold text-charcoal mb-4">Brand Comparison</h2>
+                <div class="w-24 h-1 bg-caramel mx-auto mb-6"></div>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Compare leading global appliance brands at a glance to make the smartest choice for your home.</p>
+            </div>
+            
+            <div class="overflow-x-auto rounded-3xl shadow-xl bg-white border border-gray-100" data-aos="fade-up">
+                <table class="w-full text-left border-collapse min-w-[800px]">
+                    <thead>
+                        <tr class="bg-caramel text-white">
+                            <th class="py-6 px-8 font-bold text-lg">Brand</th>
+                            <th class="py-6 px-8 font-bold text-lg">Avg. Warranty</th>
+                            <th class="py-6 px-8 font-bold text-lg">Energy Rating</th>
+                            <th class="py-6 px-8 font-bold text-lg">Capacity Range</th>
+                            <th class="py-6 px-8 font-bold text-lg">Smart Features</th>
+                            <th class="py-6 px-8 font-bold text-lg">Price Range</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100 text-charcoal">
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="py-6 px-8 font-bold">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-8 h-8 rounded-full bg-caramel/10 flex items-center justify-center text-caramel text-sm">L</span>
+                                    LG Electronics
+                                </div>
+                            </td>
+                            <td class="py-6 px-8">5 - 10 Years (Inverter)</td>
+                            <td class="py-6 px-8 text-sage font-semibold">⭐⭐⭐⭐⭐ (5-Star)</td>
+                            <td class="py-6 px-8">Large (Up to 700L)</td>
+                            <td class="py-6 px-8">ThinQ Wi-Fi, AI Diagnosis</td>
+                            <td class="py-6 px-8 font-bold text-caramel">Premium ($$$)</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="py-6 px-8 font-bold">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-8 h-8 rounded-full bg-caramel/10 flex items-center justify-center text-caramel text-sm">S</span>
+                                    Samsung
+                                </div>
+                            </td>
+                            <td class="py-6 px-8">5 - 20 Years (Digital Inverter)</td>
+                            <td class="py-6 px-8 text-sage font-semibold">⭐⭐⭐⭐⭐ (5-Star)</td>
+                            <td class="py-6 px-8">Large (Up to 800L)</td>
+                            <td class="py-6 px-8">SmartThings, Family Hub</td>
+                            <td class="py-6 px-8 font-bold text-caramel">Premium ($$$)</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="py-6 px-8 font-bold">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-8 h-8 rounded-full bg-caramel/10 flex items-center justify-center text-caramel text-sm">P</span>
+                                    Panasonic
+                                </div>
+                            </td>
+                            <td class="py-6 px-8">3 - 10 Years (Econavi)</td>
+                            <td class="py-6 px-8 text-sage font-semibold">⭐⭐⭐⭐★ (4.5-Star)</td>
+                            <td class="py-6 px-8">Medium to Large</td>
+                            <td class="py-6 px-8">MirAIe IoT Platform</td>
+                            <td class="py-6 px-8 font-bold text-caramel">Mid-to-Premium ($$-$$$)</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="py-6 px-8 font-bold">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-8 h-8 rounded-full bg-caramel/10 flex items-center justify-center text-caramel text-sm">B</span>
+                                    Bosch
+                                </div>
+                            </td>
+                            <td class="py-6 px-8">5 - 10 Years (EcoSilence)</td>
+                            <td class="py-6 px-8 text-sage font-semibold">⭐⭐⭐⭐⭐ (5-Star)</td>
+                            <td class="py-6 px-8">Medium to Large</td>
+                            <td class="py-6 px-8">Home Connect, ActiveWater</td>
+                            <td class="py-6 px-8 font-bold text-caramel">Luxury ($$$$)</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="py-6 px-8 font-bold">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-8 h-8 rounded-full bg-caramel/10 flex items-center justify-center text-caramel text-sm">W</span>
+                                    Whirlpool
+                                </div>
+                            </td>
+                            <td class="py-6 px-8">2 - 10 Years (6th Sense)</td>
+                            <td class="py-6 px-8 text-sage font-semibold">⭐⭐⭐⭐★ (4-Star)</td>
+                            <td class="py-6 px-8">Small to Large</td>
+                            <td class="py-6 px-8">6th Sense Smart Sensors</td>
+                            <td class="py-6 px-8 font-bold text-caramel">Budget-to-Mid ($-$$)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: CafÃ© & Drinks Showcase -->
+    <section class="py-32 bg-white px-6 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row gap-20 items-center">
+            <div class="lg:w-1/2 text-center lg:text-left flex flex-col items-center lg:items-start" data-aos="fade-right">
+                <span class="text-caramel font-bold tracking-widest uppercase mb-4 block">Artisanal Menu</span>
+                <h2 class="text-5xl md:text-6xl font-bold text-charcoal mb-8">Maintenance & AMC Protection</h2>
+                <div class="space-y-8 w-full text-left">
+                    <div class="flex flex-col gap-2 items-start border-b border-gray-100 pb-4 sm:flex-row sm:justify-between sm:items-end">
+                        <div>
+                            <h4 class="text-2xl font-bold text-charcoal">Annual Maintenance Plan</h4>
+                            <p class="text-gray-500 italic">Comprehensive annual coverage for all major home appliances</p>
+                        </div>
+                        <span class="text-2xl font-playfair text-caramel">$199/yr</span>
+                    </div>
+                    <div class="flex flex-col gap-2 items-start border-b border-gray-100 pb-4 sm:flex-row sm:justify-between sm:items-end">
+                        <div>
+                            <h4 class="text-2xl font-bold text-charcoal">Single Appliance Service</h4>
+                            <p class="text-gray-500 italic">One-time certified deep cleaning, testing, and filter repair</p>
+                        </div>
+                        <span class="text-2xl font-playfair text-caramel">$89.00</span>
+                    </div>
+                    <div class="flex flex-col gap-2 items-start border-b border-gray-100 pb-4 sm:flex-row sm:justify-between sm:items-end">
+                        <div>
+                            <h4 class="text-2xl font-bold text-charcoal">Smart Home Setup</h4>
+                            <p class="text-gray-500 italic">Complete device integration, testing, and connection support</p>
+                        </div>
+                        <span class="text-2xl font-playfair text-caramel">$59.00</span>
+                    </div>
+                </div>
+                <a href="menu.html" class="btn-primary mt-12 inline-block">Full Service Plans</a>
+            </div>
+            <div class="lg:w-1/2 relative" data-aos="fade-left">
+                <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&q=80&w=800" alt="Appliance Testing" class="rounded-[50px] shadow-2xl">
+                <div class="absolute -bottom-10 -left-10 bg-sage p-10 rounded-[30px] text-white shadow-xl hidden md:block">
+                    <p class="text-3xl font-playfair italic">"Prompt service, premium quality, and absolute peace of mind."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Large Booking CTA -->
+    <section class="py-40 bg-charcoal text-white relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full opacity-10">
+            <div class="absolute top-10 left-10 text-9xl transform -rotate-12"><i class="fas fa-plug"></i></div>
+            <div class="absolute bottom-10 right-10 text-9xl transform rotate-12"><i class="fas fa-wrench"></i></div>
+        </div>
+        
+        <div class="max-w-4xl mx-auto text-center relative z-10 px-6" data-aos="zoom-in">
+            <h2 class="text-5xl md:text-7xl font-bold mb-10 font-playfair">Expert service is just a click away.</h2>
+            <p class="text-xl text-gray-300 mb-12">Book your preventative maintenance session or doorstep repair service with our certified experts today.</p>
+            <a href="booking.html" class="btn-primary text-2xl px-16 py-6 rounded-2xl">Book Repair Service Now</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-beige pt-20 pb-10 px-6 border-t border-gray-200 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+                <div>
+                    <a href="index.html" class="text-3xl font-playfair font-bold text-caramel flex items-center gap-2 mb-6">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" class="w-8 h-8 inline-block align-middle">
+                            <path d="M 20 5 L 35 18 L 35 35 L 5 35 L 5 18 Z" fill="none" stroke="#06B6D4" stroke-width="2.5" stroke-linejoin="round"/>
+                            <path d="M 22 10 L 13 22 L 20 22 L 18 30 L 27 18 L 20 18 Z" fill="#F97316"/>
+                        </svg>
+                        <span>VoltLux</span>
+                    </a>
+                    <p class="text-gray-600 mb-6">Your premier destination for high-quality home appliances and certified maintenance services. Helping homes run smoothly since 2020.</p>
+                    <div class="flex gap-4">
+                        <a href="#" aria-label="Instagram" class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-caramel shadow-sm hover:bg-caramel hover:text-white transition-all"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook" class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-caramel shadow-sm hover:bg-caramel hover:text-white transition-all"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="TikTok" class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-caramel shadow-sm hover:bg-caramel hover:text-white transition-all"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold mb-6">Quick Links</h4>
+                    <ul class="space-y-4 text-gray-600">
+                        <li><a href="about.html" class="hover:text-caramel transition-colors">About Us</a></li>
+                        <li><a href="gallery.html" class="hover:text-caramel transition-colors">Products & Sales</a></li>
+                        <li><a href="contact.html" class="hover:text-caramel transition-colors">Service Plans</a></li>
+                        <li><a href="service.html" class="hover:text-caramel transition-colors">Services</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold mb-6">Visit Us</h4>
+                    <ul class="space-y-4 text-gray-600">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-map-marker-alt mt-1 text-caramel"></i>
+                            <span>123 Tech Parkway, Silicon Suite<br>Cityville, CT 56789</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-phone text-caramel"></i>
+                            <span>(555) 123-VOLT</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-envelope text-caramel"></i>
+                            <span>support@voltluxappliances.com</span>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold mb-6">Stay Connected</h4>
+                    <p class="text-gray-600 mb-4">Get the latest product arrivals, sale alerts, and repair discounts.</p>
+                    <form class="relative">
+                        <input type="email" placeholder="Your email" class="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-caramel transition-colors">
+                        <button type="button" class="absolute right-2 top-2 bg-caramel text-white w-10 h-10 rounded-lg flex items-center justify-center hover:bg-caramel/90 transition-colors">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-gray-200 text-center text-gray-500 text-sm">
+                <p>&copy; 2026 VoltLux Appliances. All rights reserved. Engineered for comfort.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="./assets/js/main.js"></script>
+    <script>
+        AOS.init({ duration: 1200, once: true });
+        
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (nav) {
+                if (window.scrollY > 50) {
+                    nav.classList.add('bg-white/90', 'backdrop-blur-md', 'shadow-sm', 'py-4');
+                    nav.classList.remove('py-6');
+                } else {
+                    nav.classList.remove('bg-white/90', 'backdrop-blur-md', 'shadow-sm', 'py-4');
+                    nav.classList.add('py-6');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
+

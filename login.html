@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | VoltLux Appliances</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'cream': '#ECFEFF',
+                        'caramel': '#0F2042',
+                        'sage': '#06B6D4',
+                        'beige': '#F8FAFC',
+                        'charcoal': '#0F172A',
+                    },
+                    fontFamily: {
+                        'playfair': ['Sora', 'sans-serif'],
+                        'inter': ['"Plus Jakarta Sans"', 'sans-serif'],
+                        'parisienne': ['"Space Grotesk"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <style>
+        body.theme-dark {
+            background-color: #090d16;
+            color: #e2e8f0;
+        }
+        body.theme-dark .bg-beige {
+            background-color: #0d131f !important;
+        }
+        body.theme-dark .bg-white\/40 {
+            background-color: rgba(19, 27, 46, 0.4) !important;
+        }
+        body.theme-dark .text-charcoal {
+            color: #f8fafc !important;
+        }
+        body.theme-dark .text-gray-500,
+        body.theme-dark .text-gray-600 {
+            color: #94a3b8 !important;
+        }
+        body.theme-dark input {
+            background-color: #0d131f !important;
+            color: #e2e8f0 !important;
+            border: 1px solid rgba(255,255,255,0.1) !important;
+        }
+    </style>
+</head>
+<body class="bg-beige font-inter min-h-screen flex flex-col p-6 overflow-x-hidden overflow-y-auto relative">
+
+    <!-- Decorative Elements -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="absolute -top-20 -left-20 w-80 h-80 bg-caramel/10 rounded-full blur-3xl animate-pulse"></div>
+        <div class="absolute -bottom-20 -right-20 w-80 h-80 bg-sage/10 rounded-full blur-3xl animate-pulse" style="animation-delay: 2s;"></div>
+    </div>
+    <div class="fixed top-3 right-3 rtl:left-3 rtl:right-auto sm:top-6 sm:right-6 sm:rtl:left-6 sm:rtl:right-auto z-50 flex items-center gap-2 sm:gap-3">
+        <button type="button" id="rtl-toggle" onclick="toggleRTL()" class="inline-flex items-center justify-center rounded-full border border-caramel bg-white/90 px-3 py-1.5 text-xs sm:px-4 sm:py-2 sm:text-sm font-semibold text-caramel shadow-sm transition-all hover:bg-caramel hover:text-white">RTL</button>
+        <button type="button" id="theme-toggle" onclick="toggleTheme()" class="inline-flex items-center justify-center rounded-full border border-caramel bg-white/90 px-3 py-1.5 text-xs sm:px-4 sm:py-2 sm:text-sm font-semibold text-caramel shadow-sm transition-all hover:bg-caramel hover:text-white">Theme</button>
+    </div>
+<main class="flex-1 w-full flex items-center justify-center pt-20 sm:pt-24 md:pt-0">
+    <!-- Login Container -->
+    <div class="max-w-md w-full relative z-10">
+        <div class="glass-card p-10 bg-white/40 backdrop-blur-xl border border-white/20 rounded-[40px] shadow-2xl">
+            <div class="text-center mb-10">
+                <a href="index.html" class="text-3xl font-playfair font-bold text-caramel flex items-center justify-center gap-2 mb-6">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" class="w-8 h-8 inline-block align-middle">
+                        <path d="M 20 5 L 35 18 L 35 35 L 5 35 L 5 18 Z" fill="none" stroke="#06B6D4" stroke-width="2.5" stroke-linejoin="round"/>
+                        <path d="M 22 10 L 13 22 L 20 22 L 18 30 L 27 18 L 20 18 Z" fill="#F97316"/>
+                    </svg>
+                    <span>VoltLux</span>
+                </a>
+                <h1 class="text-3xl font-bold text-charcoal">Welcome Back</h1>
+                <p class="text-gray-500">Sign in to manage your bookings and warranty services</p>
+            </div>
+            <form class="space-y-6">
+                <div>
+                    <label class="block text-sm font-bold text-charcoal mb-2">Email Address</label>
+                    <div class="relative">
+                        <i class="fas fa-envelope absolute left-5 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                        <input type="email" class="w-full bg-white/50 border-none rounded-2xl pl-12 pr-6 py-4 focus:ring-2 focus:ring-caramel outline-none transition-all" placeholder="name@example.com">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-charcoal mb-2">Password</label>
+                    <div class="relative">
+                        <input type="password" class="w-full bg-white/50 border-none rounded-2xl px-6 py-4 focus:ring-2 focus:ring-caramel outline-none transition-all" placeholder="********">
+                    </div>
+                </div>
+                
+                <div class="flex flex-nowrap items-center justify-between gap-2">
+                    <label for="remember" class="inline-flex items-center gap-2 whitespace-nowrap text-xs sm:text-sm text-gray-600">
+                        <input type="checkbox" id="remember" class="w-5 h-5 accent-caramel rounded-md">
+                        <span>Remember me</span>
+                    </label>
+                    <a href="#" class="whitespace-nowrap text-xs sm:text-sm text-caramel hover:underline">Forgot Password</a>
+                </div>
+
+                <button class="w-full btn-primary py-4 text-lg">Sign In</button>
+                
+                <div class="relative py-4">
+                    <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-gray-200"></div></div>
+                    <div class="relative flex justify-center text-sm"><span class="px-2 bg-beige text-gray-500">Or continue with</span></div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <a href="#" class="flex items-center justify-center gap-2 py-3 border-2 border-gray-200 bg-white rounded-2xl hover:bg-beige transition-all">
+                        <i class="fab fa-google"></i> Google
+                    </a>
+                    <a href="#" class="flex items-center justify-center gap-2 py-3 border-2 border-gray-200 bg-white rounded-2xl hover:bg-beige transition-all">
+                        <i class="fab fa-facebook"></i> Facebook
+                    </a>
+                    <a href="#" class="flex items-center justify-center gap-2 py-3 border-2 border-gray-200 bg-white rounded-2xl hover:bg-beige transition-all">
+                        <i class="fab fa-apple"></i> Apple
+                    </a>
+                </div>
+            </form>
+            <p class="text-center mt-8 text-gray-600">
+                New to VoltLux? <a href="register.html" class="text-caramel font-bold hover:underline">Create an account</a>
+            </p>
+        </div>
+    </div>
+
+    </main>
+
+    <script src="./assets/js/main.js"></script>
+</body>
+</html>
+
