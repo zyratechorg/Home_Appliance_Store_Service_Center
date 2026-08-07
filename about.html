@@ -58,6 +58,10 @@
         body.theme-dark #navbar .text-caramel {
             color: #06B6D4 !important;
         }
+        body.theme-dark #navbar #rtl-toggle:hover,
+        body.theme-dark #navbar #theme-toggle:hover {
+            color: #090d16 !important;
+        }
     </style>
 </head>
 <body class="bg-beige font-inter overflow-x-hidden">
@@ -83,9 +87,9 @@
             </div>
 
             <div class="hidden xl:flex items-center gap-3">
+                <a href="login.html" class="inline-flex items-center justify-center rounded-full bg-caramel px-5 py-2 text-sm font-semibold text-white shadow-md transition-all hover:bg-caramel/90">Login</a>
                 <button type="button" id="rtl-toggle" onclick="toggleRTL()" class="inline-flex items-center justify-center rounded-full border border-caramel bg-white/90 px-4 py-2 text-sm font-semibold text-caramel shadow-sm transition-all hover:bg-caramel hover:text-white">RTL</button>
                 <button type="button" id="theme-toggle" onclick="toggleTheme()" class="inline-flex items-center justify-center rounded-full border border-caramel bg-white/90 px-4 py-2 text-sm font-semibold text-caramel shadow-sm transition-all hover:bg-caramel hover:text-white">Theme</button>
-                <a href="login.html" class="inline-flex items-center justify-center rounded-full bg-caramel px-5 py-2 text-sm font-semibold text-white shadow-md transition-all hover:bg-caramel/90">Login</a>
             </div>
             
             <!-- Mobile Toggle -->
@@ -100,7 +104,7 @@
         <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
             <div data-aos="fade-right" class="text-center lg:text-left flex flex-col items-center lg:items-start">
                 <span class="font-accent text-caramel text-3xl mb-4 block">About VoltLux</span>
-                <h1 class="text-4xl sm:text-5xl md:text-7xl font-playfair font-bold text-charcoal mb-8 leading-tight">Driven by Innovation, <br> Inspired by <span class="text-caramel italic">Living</span>.</h1>
+                <h1 class="text-4xl sm:text-5xl md:text-7xl font-playfair font-bold text-charcoal mb-8 leading-tight">Driven by Innovation, <br> Inspired by Living.</h1>
                 <p class="text-lg text-gray-600 mb-8 leading-relaxed max-w-2xl">
                     VoltLux was founded on a simple belief: that every home deserves reliable, high-performance appliances, and every customer deserves exceptional, stress-free support. What started as a dedicated local repair shop has grown into the city's premier showroom for state-of-the-art home products and certified maintenance services.
                 </p>
@@ -118,7 +122,7 @@
             </div>
             <div class="relative" data-aos="fade-left">
                 <div class="relative z-10 rounded-[50px] overflow-hidden shadow-2xl">
-                    <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&q=80&w=800" alt="About Us" class="w-full">
+                    <img src="https://images.unsplash.com/photo-1556912172-45b7abe8b7e1?auto=format&fit=crop&q=80&w=800" alt="About Us" class="w-full">
                 </div>
                 <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-caramel/10 rounded-full blur-3xl"></div>
                 <div class="absolute -top-10 -right-10 w-60 h-60 bg-sage/10 rounded-full blur-3xl"></div>
@@ -134,7 +138,7 @@
                 <div class="w-24 h-1 bg-caramel mx-auto"></div>
             </div>
 
-            <div class="grid md:grid-cols-3 gap-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
                 <div class="glass-card p-10 text-center hover:-translate-y-2 transition-all duration-500 h-full" data-aos="fade-up" data-aos-delay="100">
                     <div class="w-16 h-16 bg-cream rounded-2xl flex items-center justify-center text-caramel text-2xl mx-auto mb-8 shadow-sm">
                         <i class="fas fa-screwdriver-wrench"></i>
@@ -151,7 +155,7 @@
                     <p class="text-gray-600 lg:min-h-[9rem]">From smart inverter motors to green packaging, we choose eco-friendly and energy-saving technologies that lower your carbon footprint.</p>
                 </div>
 
-                <div class="glass-card p-10 text-center hover:-translate-y-2 transition-all duration-500 h-full" data-aos="fade-up" data-aos-delay="300">
+                <div class="glass-card p-10 text-center hover:-translate-y-2 transition-all duration-500 h-full md:col-span-2 lg:col-span-1 md:max-w-md md:mx-auto lg:max-w-none lg:mx-0" data-aos="fade-up" data-aos-delay="300">
                     <div class="w-16 h-16 bg-cream rounded-2xl flex items-center justify-center text-caramel text-2xl mx-auto mb-8 shadow-sm">
                         <i class="fas fa-shield-halved"></i>
                     </div>

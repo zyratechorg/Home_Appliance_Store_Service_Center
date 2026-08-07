@@ -53,14 +53,14 @@
         }
     </style>
 </head>
-<body class="bg-beige font-inter min-h-screen flex flex-col p-6 overflow-x-hidden overflow-y-auto relative">
+<body class="bg-beige font-inter min-h-screen flex flex-col p-6 overflow-x-hidden relative">
 
     <!-- Decorative Elements -->
     <div class="absolute inset-0 overflow-hidden pointer-events-none z-0">
         <div class="absolute -top-20 -left-20 w-80 h-80 bg-caramel/10 rounded-full blur-3xl animate-pulse"></div>
         <div class="absolute -bottom-20 -right-20 w-80 h-80 bg-sage/10 rounded-full blur-3xl animate-pulse" style="animation-delay: 2s;"></div>
     </div>
-    <div class="fixed top-3 right-3 rtl:left-3 rtl:right-auto sm:top-6 sm:right-6 sm:rtl:left-6 sm:rtl:right-auto z-50 flex items-center gap-2 sm:gap-3">
+    <div class="fixed top-3 right-3 sm:top-6 sm:right-6 z-50 flex items-center gap-2 sm:gap-3">
         <button type="button" id="rtl-toggle" onclick="toggleRTL()" class="inline-flex items-center justify-center rounded-full border border-caramel bg-white/90 px-3 py-1.5 text-xs sm:px-4 sm:py-2 sm:text-sm font-semibold text-caramel shadow-sm transition-all hover:bg-caramel hover:text-white">RTL</button>
         <button type="button" id="theme-toggle" onclick="toggleTheme()" class="inline-flex items-center justify-center rounded-full border border-caramel bg-white/90 px-3 py-1.5 text-xs sm:px-4 sm:py-2 sm:text-sm font-semibold text-caramel shadow-sm transition-all hover:bg-caramel hover:text-white">Theme</button>
     </div>
@@ -90,7 +90,10 @@
                 <div>
                     <label class="block text-sm font-bold text-charcoal mb-2">Password</label>
                     <div class="relative">
-                        <input type="password" class="w-full bg-white/50 border-none rounded-2xl px-6 py-4 focus:ring-2 focus:ring-caramel outline-none transition-all" placeholder="********">
+                        <input type="password" id="password" class="w-full bg-white/50 border-none rounded-2xl pl-6 pr-12 py-4 focus:ring-2 focus:ring-caramel outline-none transition-all" placeholder="********">
+                        <button type="button" onclick="togglePasswordVisibility('password', this)" class="absolute right-5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-caramel transition-colors">
+                            <i class="far fa-eye"></i>
+                        </button>
                     </div>
                 </div>
                 
@@ -110,13 +113,13 @@
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <a href="#" class="flex items-center justify-center gap-2 py-3 border-2 border-gray-200 bg-white rounded-2xl hover:bg-beige transition-all">
+                    <a href="#" class="flex items-center justify-center gap-2 py-3 border-2 border-gray-200 bg-white rounded-2xl hover:bg-caramel hover:text-white transition-all">
                         <i class="fab fa-google"></i> Google
                     </a>
-                    <a href="#" class="flex items-center justify-center gap-2 py-3 border-2 border-gray-200 bg-white rounded-2xl hover:bg-beige transition-all">
+                    <a href="#" class="flex items-center justify-center gap-2 py-3 border-2 border-gray-200 bg-white rounded-2xl hover:bg-caramel hover:text-white transition-all">
                         <i class="fab fa-facebook"></i> Facebook
                     </a>
-                    <a href="#" class="flex items-center justify-center gap-2 py-3 border-2 border-gray-200 bg-white rounded-2xl hover:bg-beige transition-all">
+                    <a href="#" class="flex items-center justify-center gap-2 py-3 border-2 border-gray-200 bg-white rounded-2xl hover:bg-caramel hover:text-white transition-all">
                         <i class="fab fa-apple"></i> Apple
                     </a>
                 </div>
@@ -130,6 +133,21 @@
     </main>
 
     <script src="./assets/js/main.js"></script>
+    <script>
+        function togglePasswordVisibility(inputId, button) {
+            const input = document.getElementById(inputId);
+            const icon = button.querySelector('i');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+    </script>
 </body>
 </html>
 

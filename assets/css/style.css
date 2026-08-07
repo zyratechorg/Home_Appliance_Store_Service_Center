@@ -182,8 +182,7 @@ body.theme-dark .text-gray-400 {
 }
 
 body.theme-dark .border-gray-100,
-body.theme-dark .border-gray-200,
-body.theme-dark .border-white {
+body.theme-dark .border-gray-200 {
     border-color: #1e293b !important;
 }
 
@@ -240,6 +239,11 @@ body.theme-dark .hover\:bg-caramel\/90:hover {
 body.theme-dark .hover\:bg-caramel:hover {
     background-color: #06B6D4 !important;
 }
+body.theme-dark a.hover\:bg-caramel:hover i,
+body.theme-dark a.hover\:bg-caramel:hover,
+body.theme-dark button.hover\:bg-caramel:hover {
+    color: #090d16 !important;
+}
 
 /* Sections with bg-charcoal should have high-contrast caramel styling (electric cyan / sage) */
 .bg-charcoal .text-caramel {
@@ -277,6 +281,9 @@ body.theme-dark .hover\:text-charcoal:hover {
 body.theme-dark .hover\:text-sage:hover {
     color: #06B6D4 !important;
 }
+body.theme-dark .hover\:text-caramel:hover {
+    color: #06B6D4 !important;
+}
 
 .bg-charcoal .hover\:text-white:hover {
     color: #ffffff !important;
@@ -285,6 +292,9 @@ body.theme-dark .hover\:text-sage:hover {
     color: #0F172A !important;
 }
 .bg-charcoal .hover\:text-sage:hover {
+    color: #06B6D4 !important;
+}
+.bg-charcoal .hover\:text-caramel:hover {
     color: #06B6D4 !important;
 }
 
@@ -428,7 +438,161 @@ body.theme-dark .hover\:text-sage:hover {
     }
 }
 
-/* Mobile menu active link contrast fix (mobile menu background is always dark charcoal) */
-#mobile-menu a.text-caramel {
+/* Fix for RTL hero heading visibility bug and scrambled words in browsers */
+[dir="rtl"] section h1,
+[dir="rtl"] section .font-accent,
+[dir="rtl"] section p,
+[dir="rtl"] .hero-content h1,
+[dir="rtl"] .hero-content .font-accent,
+[dir="rtl"] .hero-content p {
+    direction: ltr !important;
+}
+
+[dir="rtl"] .hero-gradient-shimmer {
+    -webkit-text-fill-color: transparent !important;
+    background: linear-gradient(90deg, currentColor 0%, #06B6D4 25%, currentColor 50%, #06B6D4 75%, currentColor 100%) !important;
+    background-size: 200% auto !important;
+    background-clip: text !important;
+    -webkit-background-clip: text !important;
+}
+
+/* Mobile menu styling (light mode default, dark mode overrides) */
+#mobile-menu {
+    background-color: rgba(255, 255, 255, 0.98) !important;
+    color: #0F172A !important;
+}
+#mobile-menu a:not(.rounded-full),
+#mobile-menu #close-menu {
+    color: #0F172A !important;
+}
+#mobile-menu a:hover {
     color: #06B6D4 !important;
+}
+#mobile-menu a.text-caramel {
+    color: #0F2042 !important;
+}
+
+body.theme-dark #mobile-menu {
+    background-color: rgba(15, 23, 42, 0.95) !important;
+    color: #ffffff !important;
+}
+body.theme-dark #mobile-menu a:not(.rounded-full),
+body.theme-dark #mobile-menu #close-menu {
+    color: #ffffff !important;
+}
+body.theme-dark #mobile-menu a:hover {
+    color: #06B6D4 !important;
+}
+body.theme-dark #mobile-menu a.text-caramel {
+    color: #06B6D4 !important;
+}
+
+/* Fix text contrast on hover for RTL and Theme toggles in dark mode */
+body.theme-dark #rtl-toggle:hover,
+body.theme-dark #theme-toggle:hover {
+    color: #090d16 !important;
+}
+
+/* Active Nav Link Highlights */
+#navbar .nav-link.text-caramel {
+    color: #06B6D4 !important;
+}
+#navbar .nav-link.text-caramel::after {
+    width: 100% !important;
+}
+body.theme-dark #navbar .nav-link.text-caramel {
+    color: #06B6D4 !important;
+}
+
+/* Back to Top Button */
+#back-to-top {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 99;
+    width: 48px;
+    height: 48px;
+    border-radius: 9999px;
+    background-color: #0F2042; /* caramel */
+    color: #ffffff;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(15, 32, 66, 0.15);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+}
+
+#back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+#back-to-top:hover {
+    background-color: #06B6D4; /* sage */
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(6, 182, 212, 0.25);
+}
+
+/* Dark mode override */
+body.theme-dark #back-to-top {
+    background-color: #06B6D4; /* sage */
+    color: #090d16;
+}
+
+body.theme-dark #back-to-top:hover {
+    background-color: #e2e8f0;
+    box-shadow: 0 8px 16px rgba(226, 232, 240, 0.25);
+}
+
+/* Table RTL Alignment & Layout Fixes */
+[dir="rtl"] table {
+    text-align: right !important;
+}
+
+[dir="rtl"] table th,
+[dir="rtl"] table td {
+    text-align: right !important;
+}
+
+/* Prevent Brand column names wrapping in comparison tables */
+table td:first-child,
+table th:first-child {
+    white-space: nowrap !important;
+}
+
+/* Footer Newsletter Button RTL Override */
+[dir="rtl"] footer form.relative button,
+[dir="rtl"] footer form.relative .absolute.right-2 {
+    right: auto !important;
+    left: 8px !important;
+}
+
+[dir="rtl"] footer form.relative button i,
+[dir="rtl"] footer form.relative .absolute.right-2 i {
+    transform: scaleX(-1);
+}
+
+/* Universal RTL Alignment Fixes */
+[dir="rtl"] .text-left {
+    text-align: right !important;
+}
+
+[dir="rtl"] .lg\:text-left {
+    text-align: right !important;
+}
+
+/* Force column flex items alignment to the right visually under RTL */
+[dir="rtl"] .flex-col.items-start,
+[dir="rtl"] .flex-col.sm\:items-start,
+[dir="rtl"] .flex-col.md\:items-start,
+[dir="rtl"] .flex-col.lg\:items-start,
+[dir="rtl"] .flex-col.xl\:items-start {
+    align-items: flex-end !important;
 }
