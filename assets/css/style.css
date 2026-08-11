@@ -327,7 +327,8 @@ body.theme-dark .hover\:text-caramel:hover {
         }
     }
 
-    .hero-gradient-shimmer {
+    .hero-gradient-shimmer,
+    .hero-gradient-shimmer .split-text-word {
         background: linear-gradient(90deg, currentColor 0%, #06B6D4 25%, currentColor 50%, #06B6D4 75%, currentColor 100%);
         background-size: 200% auto;
         -webkit-background-clip: text;
@@ -446,9 +447,26 @@ body.theme-dark .hover\:text-caramel:hover {
 [dir="rtl"] .hero-content .font-accent,
 [dir="rtl"] .hero-content p {
     direction: ltr !important;
+    text-align: right;
 }
 
-[dir="rtl"] .hero-gradient-shimmer {
+[dir="rtl"] .text-center h1,
+[dir="rtl"] .text-center .font-accent,
+[dir="rtl"] .text-center p {
+    text-align: center;
+}
+
+@media (min-width: 1024px) {
+    [dir="rtl"] .lg\:text-left h1,
+    [dir="rtl"] .lg\:text-left .font-accent,
+    [dir="rtl"] .lg\:text-left p {
+        text-align: right;
+    }
+}
+
+
+[dir="rtl"] .hero-gradient-shimmer,
+[dir="rtl"] .hero-gradient-shimmer .split-text-word {
     -webkit-text-fill-color: transparent !important;
     background: linear-gradient(90deg, currentColor 0%, #06B6D4 25%, currentColor 50%, #06B6D4 75%, currentColor 100%) !important;
     background-size: 200% auto !important;
@@ -469,7 +487,7 @@ body.theme-dark .hover\:text-caramel:hover {
     color: #06B6D4 !important;
 }
 #mobile-menu a.text-caramel {
-    color: #0F2042 !important;
+    color: #06B6D4 !important;
 }
 
 body.theme-dark #mobile-menu {
@@ -596,3 +614,37 @@ table th:first-child {
 [dir="rtl"] .flex-col.xl\:items-start {
     align-items: flex-end !important;
 }
+
+/* RTL Password Eye Icon & Email Icon Layout Fixes for Login/Register Pages */
+[dir="rtl"] input[type="password"] + button {
+    right: auto !important;
+    left: 1.25rem !important;
+}
+
+[dir="rtl"] input[type="password"] {
+    padding-left: 3rem !important;
+    padding-right: 1.5rem !important;
+}
+
+[dir="rtl"] .relative i.fa-envelope {
+    left: auto !important;
+    right: 1.25rem !important;
+}
+
+[dir="rtl"] input[type="email"] {
+    padding-left: 1.5rem !important;
+    padding-right: 3rem !important;
+}
+
+/* RTL Floating Theme and RTL buttons alignment to the left */
+[dir="rtl"] .fixed.top-3.right-3.sm\:top-6.sm\:right-6 {
+    right: auto !important;
+    left: 0.75rem !important;
+}
+
+@media (min-width: 640px) {
+    [dir="rtl"] .fixed.top-3.right-3.sm\:top-6.sm\:right-6 {
+        left: 1.5rem !important;
+    }
+}
+
