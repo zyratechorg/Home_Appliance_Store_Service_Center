@@ -219,8 +219,11 @@ body.theme-dark .text-caramel {
     color: #06B6D4 !important;
 }
 
-body.theme-dark .bg-caramel {
+body.theme-dark .bg-caramel,
+body.theme-dark .btn-primary,
+body.theme-dark #navbar a[href="login.html"] {
     background-color: #06B6D4 !important;
+    color: #ffffff !important;
 }
 
 body.theme-dark .border-caramel {
@@ -233,16 +236,35 @@ body.theme-dark .bg-caramel\/10 {
 body.theme-dark .bg-caramel\/20 {
     background-color: rgba(6, 182, 212, 0.25) !important;
 }
-body.theme-dark .hover\:bg-caramel\/90:hover {
-    background-color: rgba(6, 182, 212, 0.9) !important;
+
+/* Universal Primary CTA Button Hover Effects Across All Pages & Header */
+.btn-primary,
+#navbar a[href="login.html"],
+a.bg-caramel:not(#rtl-toggle):not(#theme-toggle),
+button.bg-caramel:not(#rtl-toggle):not(#theme-toggle) {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
-body.theme-dark .hover\:bg-caramel:hover {
+
+.btn-primary:hover,
+#navbar a[href="login.html"]:hover,
+a.bg-caramel:not(#rtl-toggle):not(#theme-toggle):hover,
+button.bg-caramel:not(#rtl-toggle):not(#theme-toggle):hover,
+.hover\:bg-caramel\/90:hover {
     background-color: #06B6D4 !important;
+    color: #ffffff !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 10px 20px -5px rgba(6, 182, 212, 0.35) !important;
 }
-body.theme-dark a.hover\:bg-caramel:hover i,
-body.theme-dark a.hover\:bg-caramel:hover,
-body.theme-dark button.hover\:bg-caramel:hover {
-    color: #090d16 !important;
+
+body.theme-dark .btn-primary:hover,
+body.theme-dark #navbar a[href="login.html"]:hover,
+body.theme-dark a.bg-caramel:not(#rtl-toggle):not(#theme-toggle):hover,
+body.theme-dark button.bg-caramel:not(#rtl-toggle):not(#theme-toggle):hover,
+body.theme-dark .hover\:bg-caramel\/90:hover {
+    background-color: #0284c7 !important;
+    color: #ffffff !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 10px 20px -5px rgba(6, 182, 212, 0.35) !important;
 }
 
 /* Sections with bg-charcoal should have high-contrast caramel styling (electric cyan / sage) */
@@ -250,12 +272,24 @@ body.theme-dark button.hover\:bg-caramel:hover {
     color: #06B6D4 !important;
 }
 
-.bg-charcoal .bg-caramel {
+.bg-charcoal .bg-caramel,
+.bg-charcoal .btn-primary {
     background-color: #06B6D4 !important;
+    color: #ffffff !important;
 }
 
 .bg-charcoal .border-caramel {
     border-color: #06B6D4 !important;
+}
+
+.bg-charcoal .btn-outline {
+    border-color: #06B6D4 !important;
+    color: #06B6D4 !important;
+}
+
+.bg-charcoal .btn-outline:hover {
+    background-color: #06B6D4 !important;
+    color: #090d16 !important;
 }
 
 .bg-charcoal .bg-caramel\/10 {
@@ -264,8 +298,14 @@ body.theme-dark button.hover\:bg-caramel:hover {
 .bg-charcoal .bg-caramel\/20 {
     background-color: rgba(6, 182, 212, 0.25) !important;
 }
-.bg-charcoal .hover\:bg-caramel\/90:hover {
-    background-color: rgba(6, 182, 212, 0.9) !important;
+.bg-charcoal .hover\:bg-caramel\/90:hover,
+.bg-charcoal .btn-primary:hover,
+.bg-charcoal a.bg-caramel:hover,
+.bg-charcoal button.bg-caramel:hover {
+    background-color: #0284c7 !important;
+    color: #ffffff !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 10px 20px -5px rgba(6, 182, 212, 0.35) !important;
 }
 .bg-charcoal .hover\:bg-caramel:hover {
     background-color: #06B6D4 !important;
@@ -307,7 +347,6 @@ body.theme-dark .hover\:text-caramel:hover {
         display: inline-block;
         overflow: hidden;
         vertical-align: bottom;
-        margin-right: 0.22em;
         position: relative;
     }
     .split-text-word {
@@ -506,8 +545,13 @@ body.theme-dark #mobile-menu a.text-caramel {
 }
 
 /* Fix text contrast on hover for RTL and Theme toggles in dark mode */
+body.theme-dark #navbar #rtl-toggle:hover,
+body.theme-dark #navbar #theme-toggle:hover,
 body.theme-dark #rtl-toggle:hover,
-body.theme-dark #theme-toggle:hover {
+body.theme-dark #theme-toggle:hover,
+body.theme-dark button#rtl-toggle:hover,
+body.theme-dark button#theme-toggle:hover {
+    background-color: #06B6D4 !important;
     color: #090d16 !important;
 }
 
@@ -586,14 +630,17 @@ table th:first-child {
 }
 
 /* Footer Newsletter Button RTL Override */
-[dir="rtl"] footer form.relative button,
-[dir="rtl"] footer form.relative .absolute.right-2 {
+[dir="rtl"] footer form.relative button {
     right: auto !important;
-    left: 8px !important;
+    left: 0.375rem !important;
 }
 
-[dir="rtl"] footer form.relative button i,
-[dir="rtl"] footer form.relative .absolute.right-2 i {
+[dir="rtl"] footer form.relative input {
+    padding-left: 3rem !important;
+    padding-right: 1rem !important;
+}
+
+[dir="rtl"] footer form.relative button i {
     transform: scaleX(-1);
 }
 

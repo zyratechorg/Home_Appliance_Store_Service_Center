@@ -173,9 +173,9 @@ if (!mobileMenu) {
         <a href="service.html" class="hover:text-caramel transition-colors">Services</a>
         <a href="contact.html" class="hover:text-caramel transition-colors">Contact</a>
         <div class="mt-4 flex items-center gap-3">
-            <a href="login.html" class="inline-flex items-center justify-center rounded-full bg-caramel px-5 py-2 text-sm font-semibold text-white shadow-md transition-all hover:bg-caramel/90">Login</a>
             <button type="button" onclick="toggleRTL()" class="inline-flex items-center justify-center rounded-full border border-caramel bg-white/90 px-4 py-2 text-sm font-semibold text-caramel shadow-sm transition-all hover:bg-caramel hover:text-white">RTL</button>
             <button type="button" onclick="toggleTheme()" class="inline-flex items-center justify-center rounded-full border border-caramel bg-white/90 px-4 py-2 text-sm font-semibold text-caramel shadow-sm transition-all hover:bg-caramel hover:text-white">Theme</button>
+            <a href="login.html" class="inline-flex items-center justify-center rounded-full bg-caramel px-5 py-2 text-sm font-semibold text-white shadow-md transition-all hover:bg-caramel/90">Login</a>
         </div>
     `;
     document.body.appendChild(mobileMenu);
